@@ -15,6 +15,8 @@ Wymagania niefunkcjonalne:
 
 ## Wizja rozwiązania
 
+![Schemat architektury](../img/LoggerArchitektura.png)
+
 Wszystkie pozostałe komponenty rozwiązania będą miały możliwość zapisywania logów przy pomocy tego komponentu. Z punktu widzenia developerów komponentów, najważniejszym modułem dostarczanym w ramach niniejszego komponentu będzie biblioteka w języku Java zgodna z *OSGi*, przyjmująca zlecenia zapisania logów przy pomocy wygodnego, wysokopoziomowego API. Biblioteka będzie je tłumaczyła na wywołania REST API *ElasticSearch*, stanowiącego warstwę persystencji komponentu. Oprócz nich, dostarczymy również odrębną bibliotekę i wykorzystującą ją aplikację do wygodnego pobierania logów, z umożliwieniem ich przefiltrowania/wyszukiwania (np. “pokaż logi wszystkich eksperymentów, w których wykorzystano taki komponent”). Z niższym priorytetem planujemy także dostarczenie skonfigurowanego oprogramowania *Kibana*, umożliwiającego wygodne przeglądanie i wizualizację danych z logów.
 
 ## Interfejsy
