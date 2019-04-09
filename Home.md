@@ -1,4 +1,4 @@
-# Techniki Komponentowe: Algorytmy Ewolucyjne
+# Techniki Komponentowe: Algorytmy Populacyjne
 
 Wiki projektu na przedmiot Techniki Komponentowe.
 
