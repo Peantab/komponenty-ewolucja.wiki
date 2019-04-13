@@ -22,7 +22,7 @@ Wszystkie pozostałe komponenty rozwiązania będą miały możliwość zapisywa
 ## Interfejsy
 
 Logowanie:
-* `Logger getLogger();` – zwraca obiekt zawierający identyfikator eksperymentu, wywołujemy zlecenia logowania na nim, stąd nie potrzebujemy id w wywołaniu log. Chciałbym, żeby taki logger był przekazywany do pozostałych modułów przez moduł główny. Wypisuje lub udostępnia przez getter identyfikator wykorzystywany do odczytu.
+* `Logger();` – tworzy obiekt zawierający identyfikator eksperymentu, wywołujemy zlecenia logowania na nim, stąd nie potrzebujemy id w wywołaniu log. Chciałbym, żeby taki logger był przekazywany do pozostałych modułów przez moduł główny. Wypisuje lub udostępnia przez getter identyfikator wykorzystywany do odczytu.
 * `logger.startWork();` – wywoływany przez komponenty inne niż główny, loguje wykorzystany komponent i timestamp.
 * `logger.endWork();` – loguje czas zakończenia pracy modułu, wywoływany przez poszczególne komponenty ORAZ główny komponent.
 * `logger.log(String dane_jako_json);` – logowanie nieustrukturalizowanych (nieznanych, w czasie tworzenia biblioteki) danych.
