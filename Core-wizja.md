@@ -19,3 +19,10 @@ Interfejsy, które zostaną zaimplementowane przez komponenty wykonujące poszcz
 
 ### Interfejs wyboru najlepszych osobników:
 * `List<T> selectMatingPool(List<T> population, List<double> fitness, int parents_num);` - zwraca określoną ilość osobników o najlepszej uzyskanej ocenie.
+
+
+### Interfejs tworzenia nowego pokolenia:
+* `List<T> crossover(List<T> parents, int offspring_size);` - zwraca nowe pokolenie osobników powstałych ze skrzyżowania rodziców.
+
+### Interfejs mutacji:
+* `List<T> mutation(List<T> offspring, float probability);` - zwraca populacje, która została poddana procesowi mutacji polegającej na wystąpieniu zmiany pojedynczego genu z określonym prawdopodobieństwem.
