@@ -17,9 +17,7 @@ Każdy filtr będzie wystawiał także pole, do której z powyższych wersji nal
 * udostępnienie spójnego interfejsu
 
 
-## Interfejsy
-Interfejsy, które zostaną zaimplementowane przez komponenty wykonujące poszczególne etapy algorytmu populacyjnego.
-
-### Interfejs operatora:
-* `Population apply(Population population);` - operator przyjmuje na wejście populacje, wykonuje na niej potrzebne operacje i zwraca populacje. To umożliwia łączenie operatorów w pipeline
+## Spójny interfejs operatorów
+`Population apply(Population population);` - metoda aplikująca operator na populacji
+`static ProblemType getType();` - metoda zwracająca typ operatora
 
