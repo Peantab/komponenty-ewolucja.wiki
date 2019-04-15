@@ -18,6 +18,6 @@ Każdy filtr będzie wystawiał także pole, do której z powyższych wersji nal
 
 
 ## Spójny interfejs operatorów
-`Population apply(Population population);` - metoda aplikująca operator na populacji
-`static ProblemType getType();` - metoda zwracająca typ operatora
+* `Population apply(Population population);` - metoda aplikująca operator na populacji
+* `static ProblemType getType();` - metoda zwracająca typ operatora
 
