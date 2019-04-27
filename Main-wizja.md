@@ -1,28 +1,23 @@
 ## Opis projektu
 
-Celem projektu jest utworzenie głównego komponentu, który będzie przeprowadzać cały proces rozwiązywania problemu przy użyciu algorytmu populacyjnego. Odbywać się to będzie za pomocą wywoływania odpowiednich metod z innych komponentów, które będą dobierane pod warunki zdefiniowane początkowo przez użytkownika.
+Celem projektu jest utworzenie głównego komponentu, który będzie przeprowadzać cały proces rozwiązywania problemu przy użyciu algorytmu populacyjnego. Odbywać się to będzie za pomocą łączenia ze sobą w odpowiedniej kolejności filtrów, które będą dobierane pod warunki zdefiniowane początkowo przez użytkownika oraz do kategorii problemu.
 
 ## Wymagania
 ### Wymagania funkcjonalne
-* 
+* odbieranie konfiguracji od użytkownika
+* sprawdzanie poprawności konfiguracji użytkownika
+* połączenie ze sobą odpowiednich bundli z filtrami
+* walidacja kompatybilności filtrów
+* sprawdzanie warunków zatrzymania algorytmu 
 ### Wymagania niefunkcjonalne
-*
+*  użycie bundli OSGI
 
-## Interfejsy
-Interfejsy, które zostaną zaimplementowane przez komponenty wykonujące poszczególne etapy algorytmu populacyjnego.
-
-### Interfejs generowania populacji:
-* `List<T> createPopulation(int pop_size);` - zwraca wygenerowaną populację o określonej ilości osobników.
-
-### Interfejs oceny populacji:
-* `List<double> callPopFitness(List<T> population);` - zwraca listę z oceną wszystkich osobników w danej populacji.
-
-### Interfejs wyboru najlepszych osobników:
-* `List<T> selectMatingPool(List<T> population, List<double> fitness, int parents_num);` - zwraca określoną ilość osobników o najlepszej uzyskanej ocenie.
-
-
-### Interfejs tworzenia nowego pokolenia:
-* `List<T> crossover(List<T> parents, int offspring_size);` - zwraca nowe pokolenie osobników powstałych ze skrzyżowania rodziców.
-
-### Interfejs mutacji:
-* `List<T> mutation(List<T> offspring, float probability);` - zwraca populacje, która została poddana procesowi mutacji polegającej na wystąpieniu zmiany pojedynczego genu z określonym prawdopodobieństwem.
+## Klasy
+### UserConfig
+Klasa odpowiedzialna za odbieranie informacji od użytkownika w postaci HashMapy. Wymagane jest dostarczenie wartości wszystkich parametrów (rodzaj rozwiązywanego problemu, rozmiar populacji, liczba generacji, liczba rodziców)
+##### Atrybuty
+* `HashMap<String, String> configParams;` – mapa zawierająca konfigurację użytkownika.
+##### Metody
+* `Object getParameter(String param);` – metoda zwracająca dany parametr.
+### ProcessConnector
+Klasa odpowiedzialna za sprawdzenie poprawności otrzymanej konfiguracji od użytkownika oraz połączenie ze sobą odpowiednich bundli z filtrami w zależności od rodzaju problemu
