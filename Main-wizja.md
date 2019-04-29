@@ -11,13 +11,40 @@ Celem projektu jest utworzenie głównego komponentu, który będzie przeprowadz
 * sprawdzanie warunków zatrzymania algorytmu 
 ### Wymagania niefunkcjonalne
 *  użycie bundli OSGI
+## Plik konfiguracyjny
+Konfiguracja jest otrzymywana przez użycie pliku JSON. Plik ten zawiera listę obiektów, gdzie pierwszy z nich to obiekt zawierający atrybuty globalne takie jak liczba iteracji lub typ problemu. Następnie kolejne obiekty zawierają informację o kolejności wywoływania filtrów pożądaną przez użytkownika. Poniżej została przedstawiona przykładowa forma takiego pliku.
 
+````
+[
+  {
+    "name": "GLOBALINFO",
+    "problemType": "COMBINATORIAL",
+    "iterations": 100
+  },
+  {
+    "name": "INITIATION",
+    "populationSize": 300
+  },
+  {
+    "name": "FITNESSCAL"
+  },
+  {
+    "name": "SELECTION",
+    "selectionNum": 200
+  },
+  {
+    "name": "CROSSING",
+    "newGenerationSize": 300
+  },
+  {
+    "name": "MUTATION",
+    "mutationProbability": 5
+  }
+]
+````
 ## Klasy
 ### UserConfig
-Klasa odpowiedzialna za odbieranie informacji od użytkownika w postaci HashMapy. Wymagane jest dostarczenie wartości wszystkich parametrów (rodzaj rozwiązywanego problemu, rozmiar populacji, liczba generacji, liczba rodziców)
-##### Atrybuty
-* `HashMap<String, String> configParams;` – mapa zawierająca konfigurację użytkownika.
-##### Metody
-* `Object getParameter(String param);` – metoda zwracająca dany parametr.
+Klasa odpowiedzialna za odbieranie informacji od użytkownika w postaci pliku konfiguracyjnego JSON oraz sprawdzanie jego poprawności.
+
 ### ProcessConnector
 Klasa odpowiedzialna za sprawdzenie poprawności otrzymanej konfiguracji od użytkownika oraz połączenie ze sobą odpowiednich bundli z filtrami w zależności od rodzaju problemu
