@@ -26,7 +26,7 @@ Konfiguracja jest otrzymywana przez użycie pliku JSON. Plik ten zawiera listę 
     "populationSize": 300
   },
   {
-    "name": "FITNESSCAL"
+    "name": "EVALUATION"
   },
   {
     "name": "SELECTION",
