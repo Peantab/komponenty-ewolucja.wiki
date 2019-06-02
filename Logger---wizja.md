@@ -30,8 +30,8 @@ Logowanie:
 
 Odczyt logów (biblioteka *LogReader*):
 * `List<String> getLogs(int id_eksperymentu, String nazwa_indeksu)` – zwraca wszystkie logi dotyczące określonego eksperymentu z określonego indeksu (`general` dla logów użytkownika i `lifecycle` dla przebiegu eksperymentu)
-* `List<String> getLastLogs(int liczba_wpisów, String nazwa_indeksu, int id_eksperymentu);` – zwraca zadaną liczbę ostatnich wpisów dotyczących określonego eksperymentu z określonego indeksu.
+* `List<String> getLastLogs(int liczba_wpisów, String nazwa_indeksu, int id_eksperymentu)` – zwraca zadaną liczbę ostatnich wpisów dotyczących określonego eksperymentu z określonego indeksu.
 
-W sytuacjach wyjątkowych moduły zgłaszają `IOException`.
+W sytuacjach wyjątkowych moduły zgłaszają `IOException` lub `RuntimeException`.
 
 Odczyt logów jest także możliwy za pomocą wszelkich narzędzi do odczytu danych z bazy *ElasticSearch* (uruchomionej lokalnie na porcie 9200).
