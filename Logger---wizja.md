@@ -22,16 +22,16 @@ Wszystkie pozostałe komponenty rozwiązania będą miały możliwość zapisywa
 ## Interfejsy
 
 Logowanie:
-* `Logger();` – tworzy obiekt zawierający identyfikator eksperymentu, wywołujemy zlecenia logowania na nim, stąd nie potrzebujemy id w wywołaniu log. Chciałbym, żeby taki logger był przekazywany do pozostałych modułów przez moduł główny. Wypisuje lub udostępnia przez getter identyfikator wykorzystywany do odczytu.
-* `logger.startWork();` – wywoływany przez komponenty inne niż główny, loguje wykorzystany komponent i timestamp.
-* `logger.endWork();` – loguje czas zakończenia pracy modułu, wywoływany przez poszczególne komponenty ORAZ główny komponent.
-* `logger.log(String dane_jako_json);` – logowanie nieustrukturalizowanych (nieznanych, w czasie tworzenia biblioteki) danych.
-* `logger.logStructured(struktura uzgodniona z developerami komponentów);` – dla ustrukturyzowanych logów
+* `Logger()` – tworzy obiekt zawierający identyfikator eksperymentu, wywołujemy zlecenia logowania na nim, stąd nie potrzebujemy id w wywołaniu log. Logger jest przekazywany do pozostałych modułów przez moduł główny. Wypisuje w początkowym i każdym następnym logu identyfikator wykorzystywany do odczytu.
+* `logger.startWork()` – wywoływany przez komponenty inne niż główny, loguje wykorzystany komponent i timestamp.
+* `logger.endWork()` – loguje czas zakończenia pracy modułu, wywoływany przez poszczególne komponenty *ORAZ* główny komponent.
+* `logger.log(String dane_jako_json)` – logowanie danych o dowolnej strukturze będącej prawidłowym obiektem *JSON*.
+* `logger.log(Map<String, String> pola_i_wartości)` – logowanie danych umieszczonych w mapie (String, String).
 
-Odczyt logów:
-* `List<String> getLogs(idEksperymentu);` – zwraca wszystkie logi dotyczące określonego eksperymentu
-* `List<String> getLastLogs(int count);` – zwraca count ostatnich wpisów
-* `List<String> getLogs(Instant timeFrom, Instant timeTo);` – zwraca wszystkie logi z danego przedziału czasu.
-* `List<String> getLogs(modulLogujacy);` – zwraca wszystkie logi utworzone przez dany moduł.
+Odczyt logów (biblioteka *LogReader*):
+* `List<String> getLogs(int id_eksperymentu, String nazwa_indeksu)` – zwraca wszystkie logi dotyczące określonego eksperymentu z określonego indeksu (`general` dla logów użytkownika i `lifecycle` dla przebiegu eksperymentu)
+* `List<String> getLastLogs(int liczba_wpisów, String nazwa_indeksu, int id_eksperymentu);` – zwraca zadaną liczbę ostatnich wpisów dotyczących określonego eksperymentu z określonego indeksu.
 
-W sytuacjach wyjątkowych będziemy rzucać `LoggerException` dziedziczący po `RuntimeException`.
+W sytuacjach wyjątkowych moduły zgłaszają `IOException`.
+
+Odczyt logów jest także możliwy za pomocą wszelkich narzędzi do odczytu danych z bazy *ElasticSearch* (uruchomionej lokalnie na porcie 9200).
